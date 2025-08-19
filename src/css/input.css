@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --soft-orange: hsl(35, 77%, 62%);
+        --soft-red: hsl(5, 85%, 63%);
+        --off-white: hsl(36, 100%, 99%);
+        --grayish-blue: hsl(233, 8%, 79%);
+        --dark-grayish-blue: hsl(236, 13%, 42%);
+        --very-dark-blue: hsl(240, 100%, 5%);
+    }
+    @font-face {
+        font-family: "Inter";
+        src: url(../fonts/Inter-Regular.ttf) format("truetype");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Inter";
+        src: url(../fonts/Inter-Bold.ttf) format("truetype");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 700;
+    }
+    @font-face {
+        font-family: "Inter";
+        src: url(../fonts/Inter-ExtraBold.ttf) format("truetype");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 800;
+    }
+    body {
+        @apply font-inter px-4 pb-20 min-h-screen flex flex-col gap-12 bg-off-white;
+    }
+    p {
+        @apply text-[15px]
+    }
+    h1 {
+        @apply text-5xl font-extrabold
+    }
+    h2 {
+        @apply text-3xl font-extrabold
+    }
+    h3 {
+        @apply text-xl font-extrabold
+    }
+    h4 {
+        @apply text-lg font-extrabold
+    }
+}
+
+@layer components {
+    .header {
+        @apply flex justify-between items-center pt-8
+    }
+    .menu-icon {
+        @apply h-5
+    }
+    .mobile-menu {
+        @apply bg-off-white h-screen left-32 w-auto right-0 px-6 py-8 m-0 max-h-none
+    }
+    .mobile-menu::backdrop {
+        background: rgba(0,0,0,.5);
+    }
+    .mobile-menu__content {
+        @apply flex flex-col gap-28;
+    }
+    .mobile-menu__content img {
+        @apply self-end w-10 h-10
+    }
+    .mobile-menu__content ul {
+        @apply flex flex-col gap-5 text-lg text-very-dark-blue
+    }
+    main {
+        @apply flex flex-col justify-between gap-16
+    }
+    .hero {
+        @apply flex flex-col gap-6
+    }
+    .hero > h1 {
+        @apply text-very-dark-blue
+    }
+    .hero > p {
+        @apply text-dark-grayish-blue
+    }
+    .primary-btn {
+        @apply bg-soft-red font-bold uppercase tracking-[.20rem] py-4 px-8 self-start text-very-dark-blue hover:bg-very-dark-blue hover:text-off-white
+        outline-none focus:bg-very-dark-blue focus:text-off-white
+    }
+    .new-article {
+        @apply bg-very-dark-blue px-4 pt-4
+    }
+    .new-article > h2 {
+        @apply text-soft-orange;
+    }
+    .new-article > div {
+        @apply py-8 flex flex-col gap-2 border-b border-b-grayish-blue last-of-type:border-none
+    }
+    .new-article h3 {
+        @apply text-off-white hover:text-soft-orange focus:text-soft-orange cursor-pointer
+    }
+    .new-article p {
+        @apply text-grayish-blue
+    }
+    .top-article {
+        @apply flex flex-col gap-8
+    }
+    .top-article > div {
+        @apply grid grid-cols-[95px_auto] grid-rows-[auto_auto_auto] gap-x-6 gap-y-2 items-center
+    }
+    .top-article h2 {
+        @apply text-soft-red
+    }
+    .top-article img {
+        @apply row-span-3 h-full object-cover
+    }
+    .top-article h4 {
+        @apply text-very-dark-blue hover:text-soft-red focus:text-soft-red cursor-pointer;
+    }
+    .top-article p {
+        @apply text-dark-grayish-blue
+    }
+}
