@@ -39,5 +39,4 @@ npm-debug.log*
 Thumbs.db
 
 design
-.
-*.md
+style-guide.md
