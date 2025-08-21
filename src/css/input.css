@@ -122,7 +122,7 @@
     .new-article > div {
         @apply flex-col flex flex-1
     }
-    .new-article > div > div {
+    .new-article section {
         @apply flex flex-col gap-2 py-8 border-b h-full border-b-grayish-blue last-of-type:border-none
     }
     .new-article h3 {
@@ -134,11 +134,14 @@
     .top-article {
         @apply grid grid-cols-1 desktop:grid-cols-[1fr_1fr_1fr] desktop:col-span-3 desktop:justify-center ~mobile/desktop:~gap-8/14
     }
-    .top-article > div {
+    .top-article > section {
         @apply grid grid-cols-[5.9375rem_auto] grid-rows-[auto_auto_auto] gap-x-6 gap-y-2 items-center
     }
     .top-article h2 {
         @apply text-soft-red
+    }
+    .top-article h3 {
+        @apply text-lg font-extrabold
     }
     .top-article img {
         @apply row-span-3 h-full object-cover
