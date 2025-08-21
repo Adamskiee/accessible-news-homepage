@@ -33,13 +33,13 @@
         font-weight: 800;
     }
     body {
-        @apply font-inter px-4 pb-20 min-h-screen flex flex-col gap-12 bg-off-white;
+        @apply font-inter pb-20 min-h-screen flex flex-col gap-12 bg-off-white justify-center items-center;
     }
     p {
         @apply text-[15px]
     }
     h1 {
-        @apply text-5xl font-extrabold
+        @apply font-extrabold ~mobile/desktop:~text-5xl/6xl
     }
     h2 {
         @apply text-3xl font-extrabold
@@ -50,17 +50,26 @@
     h4 {
         @apply text-lg font-extrabold
     }
+    dialog {
+        @apply hidden;
+    }
+    dialog[open] {
+        @apply block
+    }
 }
 
 @layer components {
-    .header {
-        @apply flex justify-between items-center pt-8
+    header, main {
+        @apply ~mobile/desktop:~max-w-xs/6xl;
+    }
+    header {
+        @apply flex justify-between items-center pt-8 w-full
     }
     .menu-icon {
         @apply h-5
     }
     .mobile-menu {
-        @apply bg-off-white h-screen left-32 w-auto right-0 px-6 py-8 m-0 max-h-none
+        @apply bg-off-white h-screen left-32 w-auto right-0 px-6 py-8 m-0 max-h-none;
     }
     .mobile-menu::backdrop {
         background: rgba(0,0,0,.5);
@@ -68,36 +77,56 @@
     .mobile-menu__content {
         @apply flex flex-col gap-28;
     }
-    .mobile-menu__content img {
+    .mobile-menu__content > .close-btn {
         @apply self-end w-10 h-10
     }
-    .mobile-menu__content ul {
+    .mobile-menu__nav {
         @apply flex flex-col gap-5 text-lg text-very-dark-blue
     }
+    .nav-link {
+        @apply hover:text-soft-orange focus:text-soft-orange
+    }
+    .menu-btn {
+        @apply md:hidden
+    }
+    .nav-links {
+        @apply hidden md:flex md:justify-end md:gap-5 md:flex-grow desktop:gap-8
+    }
     main {
-        @apply flex flex-col justify-between gap-16
+        @apply grid grid-cols-1 justify-between gap-16 desktop:grid-cols-3 desktop:grid-rows-[auto_auto] desktop:gap-14 md:grid-cols-2 md:gap-14
     }
     .hero {
-        @apply flex flex-col gap-6
+        @apply flex flex-col gap-6 md:col-span-2 md:grid md:grid-cols-2 md:grid-rows-[auto_auto] md:gap-y-6 md:gap-x-14;
+    }
+    .hero > picture {
+        @apply md:col-span-2
+    }
+    .hero img {
+        @apply max-w-full h-auto
     }
     .hero > h1 {
-        @apply text-very-dark-blue
+        @apply text-very-dark-blue md:self-center
     }
-    .hero > p {
+    .hero > div {
+        @apply flex flex-col gap-10
+    }
+    .hero p {
         @apply text-dark-grayish-blue
     }
     .primary-btn {
-        @apply bg-soft-red font-bold uppercase tracking-[.20rem] py-4 px-8 self-start text-very-dark-blue hover:bg-very-dark-blue hover:text-off-white
-        outline-none focus:bg-very-dark-blue focus:text-off-white
+        @apply bg-soft-red font-bold uppercase tracking-[.20rem] py-4 px-8 self-start text-very-dark-blue hover:bg-very-dark-blue hover:text-off-white outline-none focus:bg-very-dark-blue focus:text-off-white desktop:w-fit
     }
     .new-article {
-        @apply bg-very-dark-blue px-4 pt-4
+        @apply bg-very-dark-blue flex flex-col ~mobile/desktop:~px-4/6 ~mobile/desktop:~pt-4/8
     }
     .new-article > h2 {
-        @apply text-soft-orange;
+        @apply text-soft-orange ~mobile/desktop:~text-3xl/[2.5rem];
     }
     .new-article > div {
-        @apply py-8 flex flex-col gap-2 border-b border-b-grayish-blue last-of-type:border-none
+        @apply flex-col flex flex-1
+    }
+    .new-article > div > div {
+        @apply flex flex-col gap-2 py-8 border-b h-full border-b-grayish-blue last-of-type:border-none
     }
     .new-article h3 {
         @apply text-off-white hover:text-soft-orange focus:text-soft-orange cursor-pointer
@@ -106,7 +135,7 @@
         @apply text-grayish-blue
     }
     .top-article {
-        @apply flex flex-col gap-8
+        @apply grid grid-cols-1 desktop:grid-cols-[1fr_1fr_1fr] desktop:col-span-3 desktop:justify-center ~mobile/desktop:~gap-8/14
     }
     .top-article > div {
         @apply grid grid-cols-[95px_auto] grid-rows-[auto_auto_auto] gap-x-6 gap-y-2 items-center

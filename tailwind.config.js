@@ -14,6 +14,8 @@ export default {
     extend: {
       screens: {
         ...screens,
+        desktop: "90rem",
+        mobile: "23.4375rem"
       },
       fontFamily: {
         inter: ["Inter", "sans-serif"]
