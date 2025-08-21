@@ -33,10 +33,10 @@
         font-weight: 800;
     }
     body {
-        @apply font-inter pb-20 min-h-screen flex flex-col gap-12 bg-off-white justify-center items-center;
+        @apply font-inter pb-20 min-h-screen flex flex-col gap-12 bg-off-white justify-center items-center text-very-dark-blue min-w-80;
     }
     p {
-        @apply text-[15px]
+        @apply text-[0.9375rem] text-dark-grayish-blue;
     }
     h1 {
         @apply font-extrabold ~mobile/desktop:~text-5xl/6xl
@@ -69,7 +69,7 @@
         @apply h-5
     }
     .mobile-menu {
-        @apply bg-off-white h-screen left-32 w-auto right-0 px-6 py-8 m-0 max-h-none;
+        @apply bg-off-white h-screen left-0 mobile:left-32 w-auto right-0 px-6 py-8 m-0 max-h-screen;
     }
     .mobile-menu::backdrop {
         background: rgba(0,0,0,.5);
@@ -102,19 +102,16 @@
         @apply md:col-span-2
     }
     .hero img {
-        @apply max-w-full h-auto
+        @apply max-w-full h-auto block
     }
     .hero > h1 {
-        @apply text-very-dark-blue md:self-center
+        @apply md:self-center
     }
     .hero > div {
         @apply flex flex-col gap-10
     }
-    .hero p {
-        @apply text-dark-grayish-blue
-    }
     .primary-btn {
-        @apply bg-soft-red font-bold uppercase tracking-[.20rem] py-4 px-8 self-start text-very-dark-blue hover:bg-very-dark-blue hover:text-off-white outline-none focus:bg-very-dark-blue focus:text-off-white desktop:w-fit
+        @apply bg-soft-red font-bold uppercase tracking-[.20rem] py-4 px-8 self-start hover:bg-very-dark-blue hover:text-off-white outline-none focus:bg-very-dark-blue focus:text-off-white desktop:w-fit
     }
     .new-article {
         @apply bg-very-dark-blue flex flex-col ~mobile/desktop:~px-4/6 ~mobile/desktop:~pt-4/8
@@ -138,7 +135,7 @@
         @apply grid grid-cols-1 desktop:grid-cols-[1fr_1fr_1fr] desktop:col-span-3 desktop:justify-center ~mobile/desktop:~gap-8/14
     }
     .top-article > div {
-        @apply grid grid-cols-[95px_auto] grid-rows-[auto_auto_auto] gap-x-6 gap-y-2 items-center
+        @apply grid grid-cols-[5.9375rem_auto] grid-rows-[auto_auto_auto] gap-x-6 gap-y-2 items-center
     }
     .top-article h2 {
         @apply text-soft-red
@@ -147,9 +144,6 @@
         @apply row-span-3 h-full object-cover
     }
     .top-article h4 {
-        @apply text-very-dark-blue hover:text-soft-red focus:text-soft-red cursor-pointer;
-    }
-    .top-article p {
-        @apply text-dark-grayish-blue
+        @apply hover:text-soft-red focus:text-soft-red cursor-pointer;
     }
 }

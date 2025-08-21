@@ -21,6 +21,7 @@ class NewsHomepage {
         })
         this.elements.mobileMenuDialogCloseBtn.addEventListener("click", () => {
             this.elements.mobileMenuDialog.close();
+            this.elements.mobileMenuBtn.setAttribute("aria-expanded", "false");
             this.elements.mobileMenuBtn.focus();
         })
         this.elements.mobileMenuDialog.addEventListener("close", () => {
