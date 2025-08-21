@@ -34,8 +34,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [GitHub](https://github.com/Adamskiee/accessible-news-homepage)
-- Live Site URL: [Live Site URL](https://adamskiee.github.io/accessible-news-homepage)
+- Solution URL: [GitHub](https://github.com/adamskiee-frontendmentor-projects/accessible-news-homepage)
+- Live Site URL: [Live Site URL](https://adamskiee-frontendmentor-projects.github.io/accessible-news-homepage/)
 
 ## My process
 
